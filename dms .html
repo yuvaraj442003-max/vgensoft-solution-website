@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Management System – VGenSoft</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --accent:  #c8963e;
+  --navy:    #0a1628;
+  --navy2:   #112240;
+  --red:     #e30613;
+  --muted:   #6b7280;
+  --light:   #f4f6fb;
+  --white:   #ffffff;
+  --shadow:  0 8px 32px rgba(10,22,40,.10);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Segoe UI',Arial,sans-serif; background:var(--white); color:var(--navy); overflow-x:hidden; }
+
+/* NAVBAR */
+.navbar {
+  position:fixed; top:0; left:0; width:100%; height:90px;
+  background:white; display:flex; justify-content:space-between;
+  align-items:center; padding:0 60px; z-index:1000;
+  box-shadow:0 2px 12px rgba(0,0,0,0.07); transition:0.3s;
+}
+.logo-section { display:flex; align-items:center; gap:12px; }
+.logo-section { 
+  display: flex; 
+  align-items: center; 
+  gap: 0px; 
+}
+.nav-links { display:flex; list-style:none; gap:36px; }
+.nav-links a {
+  text-decoration:none; color:#333; font-weight:600;
+  font-size:13px; letter-spacing:0.5px; transition:0.3s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px;
+  background:var(--red); transition:0.3s;
+}
+.nav-links a:hover { color:var(--red); }
+.nav-links a:hover::after { width:100%; }
+.nav-right { display:flex; align-items:center; gap:18px; }
+.nav-cta {
+  padding:10px 24px; background:var(--red); color:white;
+  border:none; border-radius:4px; font-size:13px; font-weight:700;
+  cursor:pointer; text-decoration:none; letter-spacing:0.5px; transition:0.3s;
+}
+.nav-cta:hover { background:#c00511; }
+
+/* HERO */
+.hero {
+  margin-top:90px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #1a3a5c 100%);
+  padding:90px 60px 70px;
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; top:-80px; right:-80px;
+  width:500px; height:500px; border-radius:50%;
+  background:rgba(200,150,62,0.07); pointer-events:none;
+}
+.hero::after {
+  content:''; position:absolute; bottom:-100px; left:20%;
+  width:350px; height:350px; border-radius:50%;
+  background:rgba(227,6,19,0.05); pointer-events:none;
+}
+.hero-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+.breadcrumb { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:18px; display:flex; align-items:center; gap:8px; }
+.breadcrumb a { color:rgba(255,255,255,0.5); text-decoration:none; transition:0.3s; }
+.breadcrumb a:hover { color:var(--accent); }
+.breadcrumb i { font-size:9px; }
+.hero-tag {
+  display:inline-block; background:var(--accent); color:white;
+  font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  padding:5px 14px; border-radius:3px; margin-bottom:20px;
+}
+.hero h1 { font-size:52px; font-weight:700; color:white; line-height:1.15; margin-bottom:20px; }
+.hero h1 span { color:var(--accent); }
+.hero p { font-size:16px; color:rgba(255,255,255,0.75); line-height:1.8; margin-bottom:36px; }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.btn-primary {
+  padding:14px 36px; background:var(--accent); color:white;
+  border-radius:5px; font-weight:700; text-decoration:none;
+  font-size:13px; letter-spacing:0.5px; transition:0.3s; border:2px solid var(--accent);
+}
+.btn-primary:hover { background:transparent; color:var(--accent); }
+.btn-outline {
+  padding:14px 36px; border:2px solid rgba(255,255,255,0.35); color:white;
+  border-radius:5px; font-weight:700; text-decoration:none;
+  font-size:13px; letter-spacing:0.5px; transition:0.3s;
+}
+.btn-outline:hover { background:white; color:var(--navy); border-color:white; }
+
+/* Hero visual box */
+.hero-visual {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px; padding:36px; backdrop-filter:blur(6px);
+}
+.hero-visual-title { font-size:13px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:24px; }
+.dms-feature-list { display:flex; flex-direction:column; gap:16px; }
+.dms-feat-item {
+  display:flex; align-items:center; gap:14px;
+  background:rgba(255,255,255,0.05); border-radius:8px; padding:14px 16px;
+  border-left:3px solid var(--accent);
+}
+.dms-feat-item i { font-size:18px; color:var(--accent); width:24px; text-align:center; flex-shrink:0; }
+.dms-feat-item span { font-size:14px; color:rgba(255,255,255,0.85); font-weight:500; }
+
+/* SECTIONS */
+.section { padding:90px 0; }
+.section-alt { background:var(--light); }
+.container { max-width:1200px; margin:0 auto; padding:0 60px; }
+.section-label {
+  display:inline-block; font-size:12px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; color:var(--accent);
+  background:rgba(200,150,62,.1); padding:6px 16px; border-radius:4px; margin-bottom:18px;
+}
+.section-title { font-size:36px; font-weight:700; color:var(--navy); line-height:1.25; margin-bottom:14px; }
+.section-sub { font-size:15px; color:var(--muted); line-height:1.8; max-width:600px; margin-bottom:50px; }
+.center { text-align:center; }
+.center .section-sub { margin-left:auto; margin-right:auto; }
+
+/* OVERVIEW */
+.overview-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.overview-img {
+  border-radius:12px; overflow:hidden; height:420px;
+  background:url('img/dms\ imag.jpg') center/cover;
+  position:relative; box-shadow:0 24px 64px rgba(10,22,40,0.18);
+}
+.overview-img::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(10,22,40,0.4),rgba(200,150,62,0.1));
+}
+.overview-badge {
+  position:absolute; bottom:-20px; right:-20px;
+  background:var(--accent); color:white; padding:24px 28px;
+  border-radius:10px; box-shadow:0 16px 40px rgba(200,150,62,0.35); text-align:center; z-index:2;
+}
+.overview-badge .num { font-size:36px; font-weight:900; line-height:1; }
+.overview-badge .lbl { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; opacity:.85; margin-top:4px; }
+.check-list { list-style:none; display:flex; flex-direction:column; gap:14px; margin:28px 0; }
+.check-list li { display:flex; align-items:flex-start; gap:12px; font-size:14px; color:var(--muted); line-height:1.6; }
+.check-list li i { color:var(--accent); font-size:15px; margin-top:2px; flex-shrink:0; }
+
+/* KEY FEATURES */
+.feat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+.feat-card {
+  background:white; border-radius:10px; padding:34px 28px;
+  box-shadow:var(--shadow); border-bottom:3px solid transparent;
+  transition:0.35s; position:relative; overflow:hidden;
+}
+.feat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--red));
+  transform:scaleX(0); transform-origin:left; transition:0.35s;
+}
+.feat-card:hover { transform:translateY(-6px); box-shadow:0 20px 48px rgba(10,22,40,.14); }
+.feat-card:hover::before { transform:scaleX(1); }
+.feat-icon {
+  width:56px; height:56px; background:linear-gradient(135deg,rgba(200,150,62,.12),rgba(227,6,19,.08));
+  border-radius:10px; display:flex; align-items:center; justify-content:center;
+  font-size:22px; color:var(--accent); margin-bottom:20px;
+}
+.feat-card h4 { font-size:17px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+.feat-card p { font-size:13px; color:var(--muted); line-height:1.7; }
+
+/* WORKFLOW */
+.workflow-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; margin-top:20px; }
+.workflow-steps::before {
+  content:''; position:absolute; top:40px; left:12.5%; right:12.5%; height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--red)); z-index:0;
+}
+.step-item { text-align:center; padding:0 16px; position:relative; z-index:1; }
+.step-circle {
+  width:80px; height:80px; border-radius:50%; background:var(--navy);
+  border:3px solid var(--accent); display:flex; align-items:center; justify-content:center;
+  font-size:24px; color:var(--accent); margin:0 auto 20px; transition:0.3s;
+}
+.step-item:hover .step-circle { background:var(--accent); color:white; transform:scale(1.1); }
+.step-num {
+  position:absolute; top:-8px; right:calc(50% - 50px);
+  background:var(--red); color:white; width:22px; height:22px;
+  border-radius:50%; font-size:11px; font-weight:700; display:flex;
+  align-items:center; justify-content:center;
+}
+p{
+    text-align: justify;
+}
+.step-item h5 { font-size:15px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+.step-item p { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* INDUSTRIES */
+.industry-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.industry-card {
+  background:white; border-radius:10px; padding:28px 22px; text-align:center;
+  box-shadow:var(--shadow); transition:0.35s; cursor:default;
+}
+.industry-card:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(10,22,40,0.14); border-bottom:3px solid var(--accent); }
+.industry-icon {
+  width:60px; height:60px; background:linear-gradient(135deg,var(--navy),var(--navy2));
+  border-radius:12px; display:flex; align-items:center; justify-content:center;
+  font-size:24px; color:var(--accent); margin:0 auto 16px;
+}
+.industry-card h5 { font-size:14px; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.industry-card p { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* SPECS TABLE */
+.specs-wrap {
+  background:white; border-radius:12px; box-shadow:var(--shadow); overflow:hidden;
+}
+.specs-table { width:100%; border-collapse:collapse; }
+.specs-table thead { background:var(--navy); color:white; }
+.specs-table th { padding:16px 22px; font-size:13px; font-weight:700; letter-spacing:0.5px; text-align:left; }
+.specs-table td { padding:14px 22px; font-size:13px; color:var(--muted); border-bottom:1px solid #f0f0f5; }
+.specs-table tr:last-child td { border-bottom:none; }
+.specs-table tr:nth-child(even) td { background:#fafbff; }
+.spec-label { font-weight:600; color:var(--navy); }
+
+/* CTA */
+.cta-section {
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
+  padding:80px 0; text-align:center;
+}
+.cta-section h2 { font-size:38px; font-weight:700; color:white; margin-bottom:14px; }
+.cta-section p { font-size:16px; color:rgba(255,255,255,.7); margin-bottom:36px; }
+.cta-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+/* FOOTER */
+footer { background:var(--navy); color:rgba(255,255,255,.65); padding:40px 0 24px; }
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.footer-bottom p { font-size:13px; }
+.footer-back { font-size:13px; color:var(--accent); text-decoration:none; display:flex; align-items:center; gap:6px; }
+.footer-back:hover { opacity:0.8; }
+
+/* ANIMATIONS */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.6s ease,transform 0.6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+@media(max-width:1024px) { .feat-grid { grid-template-columns:1fr 1fr; } .industry-grid { grid-template-columns:1fr 1fr; } .workflow-steps { grid-template-columns:1fr 1fr; gap:30px; } .workflow-steps::before { display:none; } }
+@media(max-width:768px) {
+  .container { padding:0 20px; } .navbar { padding:0 20px; } .nav-links { display:none; }
+  .hero { padding:60px 20px 50px; } .hero-inner { grid-template-columns:1fr; gap:40px; }
+  .hero h1 { font-size:32px; } .overview-grid { grid-template-columns:1fr; gap:50px; }
+  .feat-grid,.industry-grid { grid-template-columns:1fr; } .workflow-steps { grid-template-columns:1fr 1fr; gap:30px; }
+  .workflow-steps::before { display:none; } .section-title { font-size:26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar" id="navbar">
+  <div class="logo-section">
+    <img src="img/logo1.jpeg" alt="VGenSoft Logo" style="height: 52px; width: auto; object-fit: contain;">
+    <span style="font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; margin-left: 2px;"></span>
+    <a href="index.html" style="text-decoration:none"></a>
+ </div>
+
+  <nav>
+    <ul class="nav-links">
+       <li><a href="index.html">HOME</a></li>
+      <li><a href="index.html#aboutPage">ABOUT US</a></li>
+      <li><a href="index.html#productsPage">PRODUCTS</a></li>
+      <li><a href="index.html#featuresPage">FEATURES</a></li>
+      <li><a href="index.html#servicesPage">SERVICES</a></li>
+      <li><a href="index.html#careersPage">CAREERS</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <a href="index.html#contactPage" class="nav-cta">GET IN TOUCH</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="index.html#productsPage">Products</a>
+        <i class="fas fa-chevron-right"></i>
+        <span style="color:var(--accent)">Document Management System</span>
+      </div>
+      <div class="hero-tag">Our Products</div>
+      <h1>Document Management <span>System</span></h1>
+      <p>Convert non-digital media into organized, searchable digital assets. Our enterprise-grade DMS empowers teams to capture, store, retrieve, and manage documents with full control and compliance.</p>
+      <div class="hero-btns">
+        <a href="index.html#contactPage" class="btn-primary">Request a Demo</a>
+        <a href="#overviewSection" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-title"><i class="fas fa-folder-open" style="margin-right:8px"></i>DMS Capabilities</div>
+      <div class="dms-feature-list">
+        <div class="dms-feat-item"><i class="fas fa-search"></i><span>Full-Text Search & Indexing</span></div>
+        <div class="dms-feat-item"><i class="fas fa-lock"></i><span>Role-Based Access Control</span></div>
+        <div class="dms-feat-item"><i class="fas fa-history"></i><span>Version Control & Audit Trails</span></div>
+        <div class="dms-feat-item"><i class="fas fa-cloud-upload-alt"></i><span>Cloud & On-Premise Deployment</span></div>
+        <div class="dms-feat-item"><i class="fas fa-file-signature"></i><span>Digital Signature Integration</span></div>
+        <div class="dms-feat-item"><i class="fas fa-plug"></i><span>ERP / CRM Integration APIs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overviewSection">
+  <div class="container">
+    <div class="overview-grid">
+      <div style="position:relative">
+        <div class="overview-img"></div>
+        <div class="overview-" style="position:absolute">
+         
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Product Overview</div>
+        <h2 class="section-title">A Smarter Way to Manage Your Documents</h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:16px">
+          VGenSoft's DMS platform is a pioneer in enterprise document digitization. It transforms paper-heavy workflows into efficient, searchable digital ecosystems — reducing cost, improving compliance, and enabling faster decision-making.
+        </p>
+        <p style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:4px">
+          Trusted by organizations across Insurance, Oil & Gas, Energy, Construction, and Logistics sectors worldwide.
+        </p>
+        <ul class="check-list">
+          <li><i class="fas fa-check-circle"></i>Centralized repository for all documents with intelligent tagging</li>
+          <li><i class="fas fa-check-circle"></i>OCR-powered scanning and auto-classification of paper documents</li>
+          <li><i class="fas fa-check-circle"></i>Real-time collaboration with role-based permissions</li>
+          <li><i class="fas fa-check-circle"></i>Automated retention policies and compliance management</li>
+          <li><i class="fas fa-check-circle"></i>Disaster recovery and encrypted backup support</li>
+          <li><i class="fas fa-check-circle"></i>Seamless integration with SAP, Oracle, and SharePoint</li>
+        </ul>
+        <a href="index.html#contactPage" class="btn-primary" style="display:inline-block;text-decoration:none">Talk to Our Experts <i class="fas fa-arrow-right" style="margin-left:6px"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="center">
+      <div class="section-label">Key Features</div>
+      <h2 class="section-title">Everything You Need in a DMS</h2>
+      <p class="section-sub">Designed for enterprise scale — from single-office deployment to multi-site global rollouts with high performance and reliability.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card reveal"><div class="feat-icon"><i class="fas fa-file-import"></i></div><h4>Smart Document Capture</h4><p>Scan, upload, or email documents directly into the system. OCR technology extracts text automatically for instant searchability.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon"><i class="fas fa-search"></i></div><h4>Full-Text Search</h4><p>Locate any document in milliseconds using keywords, metadata, date ranges, or custom tags across thousands of files.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon"><i class="fas fa-code-branch"></i></div><h4>Version Control</h4><p>Track every change with detailed version history. Restore previous versions instantly and compare document revisions side-by-side.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon"><i class="fas fa-user-shield"></i></div><h4>Access Control & Security</h4><p>Define granular access at folder, document, and field level. Active Directory integration and multi-factor authentication supported.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon"><i class="fas fa-tasks"></i></div><h4>Workflow Automation</h4><p>Build approval workflows, review chains, and escalation paths. Notify stakeholders automatically at every stage.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon"><i class="fas fa-chart-bar"></i></div><h4>Compliance & Audit Logs</h4><p>Maintain complete audit trails for every document action. Built-in reports for ISO, GDPR, and industry-specific compliance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="section">
+  <div class="container">
+    <div class="center">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Simple 4-Step Document Lifecycle</h2>
+      <p class="section-sub">From capture to archival — VGenSoft DMS manages the complete document journey.</p>
+    </div>
+    <div class="workflow-steps">
+      <div class="step-item reveal">
+        <div class="step-circle"><i class="fas fa-file-upload"></i><div class="step-num">1</div></div>
+        <h5>Capture</h5>
+        <p>Digitize paper documents or import digital files via scanner, email, or web upload with auto-classification.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-circle"><i class="fas fa-tags"></i><div class="step-num">2</div></div>
+        <h5>Index & Organize</h5>
+        <p>OCR extracts content; metadata tags and folder rules auto-organize documents for instant retrieval.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-circle"><i class="fas fa-share-alt"></i><div class="step-num">3</div></div>
+        <h5>Review & Collaborate</h5>
+        <p>Assign approval workflows, share securely with teams, and annotate documents in real-time.</p>
+      </div>
+      <div class="step-item reveal">
+        <div class="step-circle"><i class="fas fa-archive"></i><div class="step-num">4</div></div>
+        <h5>Archive & Comply</h5>
+        <p>Apply retention policies, audit every action, and archive documents per regulatory requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="center">
+      <div class="section-label">Industries Served</div>
+      <h2 class="section-title">Trusted Across Sectors</h2>
+      <p class="section-sub">Our DMS is built to VGEN’s software systems and tailored solutions benefit a host of industry clients belonging to sectors such as</p>
+    </div>
+    <div class="industry-grid">
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-heartbeat"></i></div><h5>Insurance</h5><p>Policy documents, claims processing, and regulatory compliance.</p></div>
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-oil-can"></i></div><h5>Oil & Gas</h5><p>Engineering drawings, safety manuals, and project documentation.</p></div>
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-bolt"></i></div><h5>Energy & Power</h5><p>Asset records, maintenance logs, and compliance reports.</p></div>
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-hard-hat"></i></div><h5>Construction</h5><p>Contract documents, permits, blueprints, and RFI management.</p></div>
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-industry"></i></div><h5>Manufacturing</h5><p>Quality documents, SOPs, and product lifecycle management.</p></div>
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-truck"></i></div><h5>Logistics</h5><p>Shipping documents, customs forms, and delivery records.</p></div>
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-utensils"></i></div><h5>Food & Beverages</h5><p>Compliance certifications, recipes, and audit documentation.</p></div>
+      <div class="industry-card reveal"><div class="industry-icon"><i class="fas fa-store"></i></div><h5>Retail & Distribution</h5><p>Vendor agreements, purchase orders, and inventory records.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL SPECS -->
+<section class="section">
+  <div class="container">
+    <div class="center">
+      <div class="section-label">Technical Specifications</div>
+      <h2 class="section-title">Built for Performance & Scale</h2>
+      <p class="section-sub">Enterprise-ready architecture designed for reliability, security, and seamless integration.</p>
+    </div>
+    <div class="specs-wrap reveal">
+      <table class="specs-table">
+        <thead><tr><th>Category</th><th>Specification</th></tr></thead>
+        <tbody>
+          <tr><td class="spec-label">Deployment</td><td>On-Premise, Cloud (AWS / Azure / GCP), Hybrid</td></tr>
+          <tr><td class="spec-label">Document Formats</td><td>PDF, Word, Excel, TIFF, JPEG, PNG, XML, CSV and 50+ more</td></tr>
+          <tr><td class="spec-label">OCR Support</td><td>Multi-language OCR with 99%+ accuracy; handwriting recognition available</td></tr>
+          <tr><td class="spec-label">Security</td><td>AES-256 encryption, TLS 1.3, MFA, RBAC, Active Directory / LDAP</td></tr>
+          <tr><td class="spec-label">Integrations</td><td>SAP, Oracle ERP, Salesforce, SharePoint, MS Office, REST APIs</td></tr>
+          <tr><td class="spec-label">Compliance</td><td>ISO 9001, ISO 27001, GDPR, SOC 2 Type II</td></tr>
+          <tr><td class="spec-label">Scalability</td><td>Supports millions of documents; horizontal scaling; load-balanced clusters</td></tr>
+          <tr><td class="spec-label">Uptime SLA</td><td>99.9% guaranteed uptime with 24/7 monitoring</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Go Paperless?</h2>
+    <p style="text-align: center;">
+  Let VGenSoft's DMS transform your document-heavy operations into a streamlined digital workflow.
+</p>
+    <div class="cta-btns">
+      <a href="index.html#contactPage" class="btn-primary">Request a Free Demo</a>
+      <a href="index.html#productsPage" class="btn-outline">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2004 VGenSoft Solution Pvt. Ltd. All rights reserved.</p>
+      <a href="index.html" class="footer-back"><i class="fas fa-arrow-left"></i> Back to Main Site</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
