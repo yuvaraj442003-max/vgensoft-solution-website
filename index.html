@@ -77,7 +77,7 @@
   --accent:  #c8963e;
   --navy:    #0a1628;
   --navy2:   #112240;
-  --red:     #e30613;
+  --red:     #114e9e;
   --muted:   #5a6272;   /* darkened from #6b7280 → contrast ratio fix */
   --light:   #f4f6fb;
   --white:   #ffffff;
@@ -153,7 +153,7 @@ body {
   border: none; border-radius: 4px; font-size: 13px; font-weight: 700;
   cursor: pointer; text-decoration: none; letter-spacing: 0.5px; transition: 0.3s;
 }
-.nav-cta:hover { background: #c00511; }
+.nav-cta:hover { background: #c07f05; }
 .nav-cta:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 
 /* Hamburger */
@@ -244,8 +244,8 @@ p { text-align: justify; }
 }
 
 /* Lazy-loaded backgrounds: set via JS after DOMContentLoaded */
-.banner1 { background-image: url('img/back\ img1.webp'); }
-.banner2 { background-image: url('img/bg2.png'); }
+.banner1 { background-image: url('img/back\ img1.png'); }
+.banner2 { background-image: url('img/bg2\ image.png'); }
 .banner3 { background-image: url('img/bg3.png'); }
 .banner4 { background-image: url('img/bg4.png'); }
 
@@ -271,7 +271,7 @@ p { text-align: justify; }
 .about-img-wrap { position: relative; }
 .about-img-box {
   border-radius: 8px; height: 500px; 
-  background: url('img/bg img.jpeg') center/cover;
+  background: url('img/bg\ img.jpeg') center/cover;
   position: relative; overflow: hidden;
 }
 .about-img-box::after {
@@ -723,7 +723,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
   window.addEventListener('load', function() {
-    if (typeof emailjs !== 'undefined') emailjs.init("8mm4KkNji_0phYxtB");
+    if (typeof emailjs !== 'undefined') emailjs.init("vrcJAoVZ6G8SYOlkl");
   });
 </script>
 </head>
@@ -743,12 +743,12 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
   </div>
   <nav aria-label="Main navigation">
     <ul class="nav-links">
-      <li><a href="#" aria-current="page"><b>HOME</b></a></li>
-      <li><a href="#aboutPage"><b>ABOUT US</b></a></li>
-      <li><a href="#productsPage"><b>PRODUCTS</b></a></li>
-      <li><a href="#featuresPage"><b>FEATURES</b></a></li>
-      <li><a href="#servicesPage"><b>SERVICES</b></a></li>
-      <li><a href="#careersPage"><b>CAREERS</b></a></li>
+      <li><a href="#" aria-current="page">HOME</a></li>
+      <li><a href="#aboutPage">ABOUT US</a></li>
+      <li><a href="#productsPage">PRODUCTS</a></li>
+      <li><a href="#featuresPage">FEATURES</a></li>
+      <li><a href="#servicesPage">SERVICES</a></li>
+      <li><a href="#careersPage">CAREERS</a></li>
     </ul>
   </nav>
   <div class="nav-right">
@@ -779,7 +779,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
     <div class="banner-content">
       <div class="banner-tag" aria-hidden="true">Our Vision</div>
       <h1>Delivering Smart<br>IT Solutions Worldwide</h1>
-      <p>We provide cost-effective, high-quality technology solutions through our offshore expertise, helping businesses achieve measurable success.</p>
+      <p>We provide cost-effective, high-quality technology solutions through our offshore <br>expertise helping businesses achieve measurable success.</p>
       <div class="banner-btns">
         <a href="#aboutPage" class="banner-btn solid">KNOW MORE</a>
         <a href="#aboutPage" class="banner-btn">ABOUT US</a>
@@ -790,7 +790,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
     <div class="banner-content">
       <div class="banner-tag" aria-hidden="true">Innovation</div>
       <h1>Measurable Return<br>on Investment</h1>
-      <p>Support measurable return on investment and implement closed-loop automation of decision-making for smarter, faster business outcomes.</p>
+      <p>Support measurable return on investment and implementclosed-loop<br> automation of decision-making for smarter, faster business outcomes.</p>
       <div class="banner-btns">
         <a href="#aboutPage" class="banner-btn solid">KNOW MORE</a>
         <a href="#productsPage" class="banner-btn">OUR PRODUCTS</a>
@@ -801,7 +801,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
     <div class="banner-content">
       <div class="banner-tag" aria-hidden="true">Technology</div>
       <h1>Leverage Existing<br>Technology Assets</h1>
-      <p>Directly impact strategic and tactical decision-making by maximizing the value of your existing technology investments and infrastructure.</p>
+      <p>Directly impact strategic and tactical decision-making by maximizing <br>the value of your existing technology investments and infrastructure.</p>
       <div class="banner-btns">
         <a href="#aboutPage" class="banner-btn solid">KNOW MORE</a>
         <a href="#servicesPage" class="banner-btn">OUR SERVICES</a>
@@ -812,7 +812,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
     <div class="banner-content">
       <div class="banner-tag" aria-hidden="true">Our Culture</div>
       <h1>A Collaborative<br>Work Environment</h1>
-      <p>Envisioning a collaborative environment that creates mutual accountability, integrity, and excellence — with respect for every individual and team member.</p>
+      <p>Envisioning a collaborative environment that creates mutual accountability, <br> integrity,and excellence — with respect for every individual and team member.</p>
       <div class="banner-btns">
         <a href="#aboutPage" class="banner-btn solid">KNOW MORE</a>
         <a href="#contactPage" class="banner-btn">CONTACT US</a>
@@ -907,7 +907,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
     <div class="products-grid">
       <article class="product-card">
         <div class="product-img">
-          <img src="img/dms imag.jpg" alt="Document Management System interface showing digital file organization" width="400" height="220" loading="lazy">
+          <img src="img/dms imag.png" alt="Document Management System interface showing digital file organization" width="400" height="220" loading="lazy">
         </div>
         <div class="product-body">
           <h3 style="font-size:17px;font-weight:700;color:var(--navy);margin-bottom:10px">Document Management System</h3>
@@ -917,7 +917,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
       </article>
       <article class="product-card">
         <div class="product-img">
-          <img src="img/cds.jpg" alt="Custom development services — developers working on enterprise software" width="400" height="220" loading="lazy">
+          <img src="img/cds.png" alt="Custom development services — developers working on enterprise software" width="400" height="220" loading="lazy">
         </div>
         <div class="product-body">
           <h3 style="font-size:17px;font-weight:700;color:var(--navy);margin-bottom:10px">Custom Development Services</h3>
@@ -927,7 +927,7 @@ footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 60px 0 
       </article>
       <article class="product-card">
         <div class="product-img">
-          <img src="img/product engineering.jpg" alt="Product engineering team collaborating on software architecture" width="400" height="220" loading="lazy">
+          <img src="img/product engineering.png" alt="Product engineering team collaborating on software architecture" width="400" height="220" loading="lazy">
         </div>
         <div class="product-body">
           <h3 style="font-size:17px;font-weight:700;color:var(--navy);margin-bottom:10px">Product Engineering</h3>
@@ -1363,7 +1363,7 @@ function handleSubmit(btn) {
     to_name   : 'VGenSoft Team'
   };
 
-  emailjs.send('service_bfaxnml', 'template_y6x58vv', templateParams)
+  emailjs.send('service_f95vjsu', 'template_bn269e3', templateParams)
     .then(() => {
       btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> MESSAGE SENT!';
       btn.style.background = 'linear-gradient(90deg,#16a34a,#15803d)';
