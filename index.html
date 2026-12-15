@@ -4,6 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <!-- ═══════════════════════════════════════
      SEO META TAGS  (fixes SEO score)
@@ -2016,10 +2021,36 @@
   </style>
 
   <!-- EmailJS -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
+    let emailjsConfigPromise = null;
+    let emailjsInitialized = false;
+
+    function loadEmailJsConfig() {
+      if (!emailjsConfigPromise) {
+        emailjsConfigPromise = fetch('./emailjs-config.json')
+          .then((response) => {
+            if (!response.ok) throw new Error('Failed to load emailjs-config.json');
+            return response.json();
+          })
+          .then((config) => {
+            if (typeof emailjs !== 'undefined' && config.publicKey && !emailjsInitialized) {
+              emailjs.init(config.publicKey);
+              emailjsInitialized = true;
+            }
+            return config;
+          })
+          .catch((error) => {
+            emailjsConfigPromise = null;
+            throw error;
+          });
+      }
+      return emailjsConfigPromise;
+    }
+
     window.addEventListener('load', function () {
-      if (typeof emailjs !== 'undefined') emailjs.init("vrcJAoVZ6G8SYOlkl");
+      loadEmailJsConfig().catch((error) => console.error('EmailJS config load error:', error));
     });
   </script>
 </head>
@@ -2500,7 +2531,7 @@
                   <h4
                     style="font-size:11px;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:3px;letter-spacing:1px;text-transform:uppercase">
                     Phone</h4>
-                  <p><a href="tel:+919443076036" style="color:inherit;text-decoration:none">+91 9443076036</a></p>
+                  <p><a href="tel:+919443076036" style="color:inherit;text-decoration:none">+91 7418345974</a></p>
                 </div>
               </div>
               <div class="contact-info-item">
@@ -2535,7 +2566,8 @@
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.4!2d77.0010!3d11.0168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s5%2C%20Thiruveesar%20Nagar%2C%20Peelamedu%2C%20Coimbatore%2C%20Tamil%20Nadu%20641004!5e0!3m2!1sen!2sin!4v1680000000000"
               title="VGenSoft office location on Google Maps" allowfullscreen="" loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
+              referrerpolicy="no-referrer-when-downgrade"
+              sandbox="allow-scripts allow-same-origin allow-popups">
             </iframe>
           </div>
         </div>
@@ -2746,6 +2778,12 @@
         return;
       }
 
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
       btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> SENDING...';
       btn.disabled = true;
       btn.setAttribute('aria-busy', 'true');
@@ -2760,7 +2798,17 @@
         to_name: 'VGenSoft Team'
       };
 
-      emailjs.send('service_f95vjsu', 'template_bn269e3', templateParams)
+      loadEmailJsConfig()
+        .then((config) => {
+          if (typeof emailjs === 'undefined') {
+            throw new Error('EmailJS SDK is not loaded.');
+          }
+          if (!emailjsInitialized && config.publicKey) {
+            emailjs.init(config.publicKey);
+            emailjsInitialized = true;
+          }
+          return emailjs.send(config.serviceId, config.templateId, templateParams);
+        })
         .then(() => {
           btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> MESSAGE SENT!';
           btn.style.background = 'linear-gradient(90deg,#16a34a,#15803d)';
